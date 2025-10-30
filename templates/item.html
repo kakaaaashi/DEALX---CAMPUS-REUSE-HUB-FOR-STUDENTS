@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container small">
+  <a href="/items" class="back-link">← Back to all items</a>
+  <div class="detail-card">
+    <div class="detail-media">
+      {% if item[5] %}
+        <img src="/static/{{ item[5] }}" class="detail-img">
+      {% else %}
+        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400&q=80" class="detail-img">
+      {% endif %}
+    </div>
+    <div class="detail-info">
+      <h1>{{ item[1] }}</h1>
+      <p class="price large">₹{{ item[2] }}</p>
+      <p><strong>Description</strong></p>
+      <p class="muted">{{ item[3] }}</p>
+      <p><strong>Contact</strong> <a href="tel:{{ item[4] }}">{{ item[4] }}</a></p>
+      <div class="stars-large">{% for i in range(5) %}{% if item[6] and i < item[6]|round(0,'floor') %}<span class="star">★</span>{% else %}<span class="star muted">☆</span>{% endif %}{% endfor %}</div>
+    </div>
+  </div>
+</main>
+{% endblock %}
